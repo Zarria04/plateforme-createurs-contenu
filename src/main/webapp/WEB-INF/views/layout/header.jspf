@@ -1,0 +1,59 @@
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="me" value="${sessionScope.currentUser}"/>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${empty pageTitle ? 'CreatorHub' : fn:escapeXml(pageTitle)} · CreatorHub</title>
+    <link rel="stylesheet" href="${ctx}/assets/css/app.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a class="brand" href="${ctx}/">Creator<span>Hub</span></a>
+        <nav class="nav">
+            <a href="${ctx}/explore">Createurs</a>
+            <c:if test="${me.role == 'FAN'}">
+                <a href="${ctx}/fan/subscriptions">Mes abonnements</a>
+                <a href="${ctx}/fan/payments">Mes paiements</a>
+            </c:if>
+            <c:if test="${me.role == 'CREATOR'}">
+                <a href="${ctx}/creator/dashboard">Tableau de bord</a>
+                <a href="${ctx}/creator/contents">Mes contenus</a>
+                <a href="${ctx}/creator/plans">Mes plans</a>
+                <a href="${ctx}/creator/earnings">Revenus</a>
+            </c:if>
+            <c:if test="${me.role == 'ADMIN'}">
+                <a href="${ctx}/admin/dashboard">Tableau de bord</a>
+                <a href="${ctx}/admin/users">Utilisateurs</a>
+                <a href="${ctx}/admin/moderation">Moderation</a>
+                <a href="${ctx}/admin/transactions">Transactions</a>
+            </c:if>
+        </nav>
+        <div class="nav-user">
+            <c:choose>
+                <c:when test="${empty me}">
+                    <a class="btn btn-ghost" href="${ctx}/login">Connexion</a>
+                    <a class="btn" href="${ctx}/register">Inscription</a>
+                </c:when>
+                <c:otherwise>
+                    <a href="${ctx}/profile" class="user-chip">${fn:escapeXml(me.username)} <small>${me.role}</small></a>
+                    <form method="post" action="${ctx}/logout" class="inline">
+                        <input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
+                        <button class="btn btn-ghost" type="submit">Deconnexion</button>
+                    </form>
+                </c:otherwise>
+            </c:choose>
+        </div>
+    </div>
+</header>
+<main class="container">
+    <c:if test="${not empty sessionScope.flashSuccess}">
+        <div class="alert alert-success">${fn:escapeXml(sessionScope.flashSuccess)}</div>
+        <c:remove var="flashSuccess" scope="session"/>
+    </c:if>
+    <c:if test="${not empty sessionScope.flashError}">
+        <div class="alert alert-error">${fn:escapeXml(sessionScope.flashError)}</div>
+        <c:remove var="flashError" scope="session"/>
+    </c:if>

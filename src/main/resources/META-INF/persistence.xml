@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="creatorPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>ma.emsi.creatorplatform.model.User</class>
+        <class>ma.emsi.creatorplatform.model.Content</class>
+        <class>ma.emsi.creatorplatform.model.SubscriptionPlan</class>
+        <class>ma.emsi.creatorplatform.model.Subscription</class>
+        <class>ma.emsi.creatorplatform.model.Tip</class>
+        <class>ma.emsi.creatorplatform.model.Payment</class>
+        <class>ma.emsi.creatorplatform.model.Comment</class>
+        <class>ma.emsi.creatorplatform.model.ContentView</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Valeurs par defaut ; surchargeables par DB_URL, DB_USER, DB_PASSWORD, DB_DRIVER, DB_SCHEMA_MODE -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/creator_platform?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true&amp;characterEncoding=UTF-8"/>
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <!-- Le schema est cree par database/schema.sql ; 'update' complete si besoin -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.connection.pool_size" value="10"/>
+            <property name="jakarta.persistence.validation.mode" value="AUTO"/>
+        </properties>
+    </persistence-unit>
+</persistence>
