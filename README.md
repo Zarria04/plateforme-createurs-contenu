@@ -56,6 +56,15 @@ Le paiement passe par l'interface `PaymentGateway`. L'implémentation `Simulated
 - MySQL **8**
 - Apache Tomcat **10.1** (Jakarta EE 10). Tomcat 9 ne convient pas, car il utilise `javax.*`.
 
+## Lancement le plus simple (Windows)
+
+1. Exécuter `database/schema.sql` une fois dans MySQL Workbench (ou `mysql -u root -p < database/schema.sql`).
+2. Dans PowerShell, à la racine du projet :
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\run.ps1
+   ```
+   Le script trouve tout seul un JDK 17+ et Maven (installation normale, IntelliJ IDEA, Android Studio), demande l'utilisateur et le mot de passe MySQL, puis lance le site sur <http://localhost:8080/>.
+
 ## Installation et lancement
 
 1. **Créer la base de données** avec le schéma et les données de démo :
